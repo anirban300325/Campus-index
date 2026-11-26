@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFlow | Student Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section class="login-screen" id="loginScreen">
+    <div class="login-decoration"><div class="login-orb orb-one"></div><div class="login-orb orb-two"></div></div>
+    <div class="login-card">
+      <div class="login-brand"><div class="brand-mark">C</div><div><strong>CampusFlow</strong><small>STUDENT MANAGEMENT SYSTEM</small></div></div>
+      <div class="login-intro"><div class="eyebrow">WELCOME TO YOUR CAMPUS</div><h1>Sign in to continue</h1><p>Access your academic workspace securely.</p></div>
+      <form id="loginForm" class="login-form">
+        <label for="loginRole">Login as</label>
+        <select id="loginRole" required>
+          <option value="student">Student</option>
+          <option value="faculty">Faculty</option>
+          <option value="admin">Administrator</option>
+        </select>
+        <label for="loginId">Email or ID</label>
+        <input id="loginId" type="text" placeholder="Enter your registered email or ID" autocomplete="username" required>
+        <label for="loginPassword">Password</label>
+        <div class="password-field"><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+        <div class="login-options"><label class="remember-label"><input type="checkbox" id="rememberMe"> Remember me</label><button type="button" class="link-button" onclick="showToast('Ask your campus administrator to reset your password.')">Forgot password?</button></div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="primary-button login-submit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <div class="demo-access"><strong>Demo access</strong><p>Use one of the sample accounts below to preview each role.</p><div><span>Admin</span><code>admin@campusflow.edu</code><code>Admin@123</code></div><div><span>Faculty</span><code>faculty@campusflow.edu</code><code>Faculty@123</code></div><div><span>Student</span><code>student@campusflow.edu</code><code>Student@123</code></div></div>
+      <div class="login-footer">BPC Institute of Technology · 2026</div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div><strong>CampusFlow</strong><small>STUDENT PORTAL</small></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="students"><span>♙</span> Students</button>
+        <button class="nav-item" data-page="attendance"><span>◷</span> Attendance</button>
+        <button class="nav-item" data-page="results"><span>▤</span> Results</button>
+        <button class="nav-item" data-page="courses"><span>▣</span> Courses</button>
+        <button class="nav-item" data-page="notices"><span>◉</span> Notices <i class="nav-dot"></i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need help?</strong><p>Contact your campus administrator for support.</p><button onclick="showToast('Support request feature will be connected to the backend.')">Get support ↗</button></div>
+        <button class="nav-item logout" onclick="logout()"><span>↪</span> Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Overview</strong></div>
+        <div class="top-actions">
+          <div class="signed-in-role" id="signedInRole">STUDENT PORTAL</div>
+          <button class="icon-button" aria-label="Notifications" onclick="showToast('You are all caught up!')">♧<b></b></button>
+          <div class="profile-chip"><div class="avatar" id="topAvatar">AM</div><div><strong id="topName">Anirban Mondal</strong><small id="topRole">Administrator</small></div><span>⌄</span></div>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div><div class="eyebrow" id="todayLabel">CAMPUS OVERVIEW</div><h1 id="welcomeTitle">Good morning, Anirban <span>✦</span></h1><p id="welcomeText">Here’s what’s happening across your campus today.</p></div>
+          <button class="primary-button" id="primaryAction" onclick="primaryAction()">＋ Add new student</button>
+        </div>
+
+        <div class="page-view" id="overviewPage">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="dashboard-grid">
+            <section class="panel attendance-panel">
+              <div class="panel-heading"><div><h2>Attendance overview</h2><p>Student attendance across the campus</p></div><select class="soft-select"><option>This week</option><option>This month</option></select></div>
+              <div class="chart-wrap"><div class="chart-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart" aria-label="Attendance chart"><div class="grid-line g1"></div><div class="grid-line g2"></div><div class="grid-line g3"></div><div class="grid-line g4"></div><svg viewBox="0 0 600 190" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4778ef" stop-opacity=".25"/><stop offset="1" stop-color="#4778ef" stop-opacity="0"/></linearGradient></defs><path d="M0 112 C45 90 60 104 100 82 S165 100 200 65 S265 86 300 56 S365 72 400 42 S465 67 500 36 S560 51 600 20 L600 190 L0 190Z" fill="url(#area)"/><path d="M0 112 C45 90 60 104 100 82 S165 100 200 65 S265 86 300 56 S365 72 400 42 S465 67 500 36 S560 51 600 20" fill="none" stroke="#4778ef" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div>
+              <div class="chart-legend"><span><i class="legend-blue"></i> Attendance rate</span><strong>87.6% <small>+4.2% this week</small></strong></div>
+            </section>
+            <section class="panel notice-panel">
+              <div class="panel-heading"><div><h2>Recent notices</h2><p>Latest campus announcements</p></div><button class="text-button" onclick="navigate('notices')">View all ↗</button></div>
+              <div id="noticePreview" class="notice-list"></div>
+            </section>
+          </div>
+          <section class="panel table-panel">
+            <div class="panel-heading"><div><h2>Recent students</h2><p>Recently added student records</p></div><button class="text-button" onclick="navigate('students')">View students ↗</button></div>
+            <div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>DEPARTMENT</th><th>YEAR</th><th>STATUS</th></tr></thead><tbody id="recentStudents"></tbody></table></div>
+          </section>
+        </div>
+
+        <div class="page-view hidden" id="studentsPage"><section class="panel table-panel"><div class="panel-heading"><div><h2>Student directory</h2><p>Manage student profiles and academic details</p></div><button class="primary-button small" onclick="showToast('Connect this action to your student registration form.')">＋ Add student</button></div><div class="toolbar"><input id="studentSearch" placeholder="Search by name or ID..." oninput="renderStudents()"><select class="soft-select"><option>All departments</option><option>CST</option><option>IT</option><option>ETCE</option></select></div><div class="table-scroll"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>DEPARTMENT</th><th>YEAR</th><th>EMAIL</th><th>STATUS</th></tr></thead><tbody id="studentRows"></tbody></table></div></section></div>
+
+        <div class="page-view hidden" id="attendancePage"><section class="panel"><div class="panel-heading"><div><h2>Attendance management</h2><p>Record and review student attendance</p></div><button class="primary-button small" onclick="showToast('Attendance form is ready for backend integration.')">＋ Mark attendance</button></div><div class="stats-grid compact-stats"><div class="mini-stat"><span>Average attendance</span><strong>87.6%</strong><small class="positive">↑ 4.2% this week</small></div><div class="mini-stat"><span>Present today</span><strong>428</strong><small>Across all departments</small></div><div class="mini-stat"><span>Absent today</span><strong>36</strong><small>Requires review</small></div></div><div class="empty-note">Choose a student or class to view detailed attendance records. Attendance entries will be saved through the backend API.</div></section></div>
+
+        <div class="page-view hidden" id="resultsPage"><section class="panel"><div class="panel-heading"><div><h2>Academic results</h2><p>Semester performance and examination records</p></div><button class="primary-button small" onclick="showToast('Result upload will be connected to the backend.')">＋ Upload results</button></div><div class="result-cards"><div class="result-card"><span>AVERAGE GPA</span><strong>8.2</strong><small>Current semester</small></div><div class="result-card"><span>PASS RATE</span><strong>94.8%</strong><small>Latest examination</small></div><div class="result-card"><span>TOP PERFORMER</span><strong>9.8</strong><small>Highest SGPA</small></div></div><div class="empty-note">Select a semester and department to load detailed marksheets and student performance.</div></section></div>
+
+        <div class="page-view hidden" id="coursesPage"><section class="panel"><div class="panel-heading"><div><h2>Courses & departments</h2><p>Academic programs available at the institute</p></div><button class="primary-button small" onclick="showToast('Course creation will be connected to the backend.')">＋ Add course</button></div><div class="course-grid"><div class="course-card"><div class="course-icon blue">⌘</div><strong>Computer Science & Technology</strong><span>CST · 6 semesters</span><small>120 enrolled students</small></div><div class="course-card"><div class="course-icon purple">⌁</div><strong>Information Technology</strong><span>IT · 6 semesters</span><small>96 enrolled students</small></div><div class="course-card"><div class="course-icon orange">◈</div><strong>Electronics & Communication</strong><span>ETCE · 6 semesters</span><small>84 enrolled students</small></div></div></section></div>
+
+        <div class="page-view hidden" id="noticesPage"><section class="panel"><div class="panel-heading"><div><h2>Notice board</h2><p>Important updates and campus announcements</p></div><button class="primary-button small" onclick="showToast('Notice publishing will be connected to the backend.')">＋ Publish notice</button></div><div id="allNotices" class="notice-list"></div></section></div>
+        <footer>© 2026 CampusFlow · Student Management System <span>Built for BPC Institute of Technology</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
